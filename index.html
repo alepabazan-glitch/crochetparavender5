@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es-419">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Crochet para Vender</title>
+<meta name="description" content="Aprendé a crear piezas de crochet que realmente se venden y descubrí cuánto cobrar por cada una.">
+
+<meta name="theme-color" content="#C56A4A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Crochet para Vender">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
+<link rel="manifest" href="./manifest.webmanifest">
+
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+<!-- ==================== PANTALLA DE BIENVENIDA ==================== -->
+<section id="pantalla-bienvenida" class="pantalla-completa" hidden>
+  <div class="bienvenida-contenido">
+    <div class="bienvenida-icono" aria-hidden="true">
+      <img src="./icons/icon-192.png" alt="" width="96" height="96">
+    </div>
+    <h1>Bienvenida a Crochet para Vender</h1>
+    <p class="bienvenida-texto">Descubrí proyectos listos para crear, aprender y vender. Organizá tu producción y convertí tu pasión por el crochet en una nueva fuente de ingresos.</p>
+    <button id="btn-comenzar" class="boton-primario boton-grande" type="button">Comenzar</button>
+  </div>
+</section>
+
+<!-- ==================== PANTALLA PEDIR NOMBRE ==================== -->
+<section id="pantalla-nombre" class="pantalla-completa" hidden>
+  <div class="bienvenida-contenido">
+    <h1>¿Cómo te llamás?</h1>
+    <p class="bienvenida-texto">Vamos a usar tu nombre para personalizar tu experiencia dentro de la app.</p>
+    <form id="form-nombre" novalidate>
+      <label for="input-nombre" class="etiqueta-oculta">Tu nombre</label>
+      <input type="text" id="input-nombre" name="nombre" placeholder="Escribí tu nombre" maxlength="30" autocomplete="given-name" required>
+      <p class="mensaje-error" id="error-nombre" hidden>Por favor, escribí tu nombre para continuar.</p>
+      <button class="boton-primario boton-grande" type="submit">Guardar y entrar</button>
+    </form>
+  </div>
+</section>
+
+<!-- ==================== APP PRINCIPAL ==================== -->
+<div id="app" hidden>
+
+  <header class="encabezado-app">
+    <div class="encabezado-fila">
+      <img src="./icons/icon-192.png" class="encabezado-logo" alt="" width="34" height="34">
+      <h1 class="encabezado-titulo" id="titulo-pantalla">Inicio</h1>
+      <button id="btn-buscar-global" class="boton-icono" type="button" aria-label="Buscar proyectos">🔍</button>
+    </div>
+    <div id="buscador-global" class="buscador-global" hidden>
+      <input type="search" id="input-buscador-global" placeholder="Buscar proyecto por nombre, categoría o dificultad…" aria-label="Buscar proyecto">
+      <div id="resultados-buscador-global" class="resultados-buscador-global"></div>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="contenido-principal">
+
+    <!-- ---------- INICIO ---------- -->
+    <section id="vista-inicio" class="vista">
+      <p class="saludo" id="texto-saludo">Hola 👋</p>
+      <p class="frase-inspiradora" id="frase-inspiradora"></p>
+
+      <div class="accesos-rapidos">
+        <button class="acceso-rapido" data-accion="ir-proyectos" type="button">
+          <span class="acceso-icono">🧶</span><span>Explorar proyectos</span>
+        </button>
+        <button class="acceso-rapido" data-accion="continuar-aprendiendo" type="button">
+          <span class="acceso-icono">📖</span><span>Continuar aprendiendo</span>
+        </button>
+        <button class="acceso-rapido" data-accion="ver-favoritos" type="button">
+          <span class="acceso-icono">❤️</span><span>Ver favoritos</span>
+        </button>
+        <button class="acceso-rapido" data-accion="calcular-precio" type="button">
+          <span class="acceso-icono">🧮</span><span>Calcular precio</span>
+        </button>
+        <button class="acceso-rapido" data-accion="organizar-produccion" type="button">
+          <span class="acceso-icono">🗂️</span><span>Organizar producción</span>
+        </button>
+      </div>
+
+      <h2 class="titulo-seccion">Proyecto destacado</h2>
+      <div id="proyecto-destacado" class="tarjeta-destacada"></div>
+    </section>
+
+    <!-- ---------- PROYECTOS ---------- -->
+    <section id="vista-proyectos" class="vista" hidden>
+      <div class="buscador-contenedor">
+        <input type="search" id="input-buscador-proyectos" placeholder="Buscar proyecto…" aria-label="Buscar proyecto">
+      </div>
+      <div id="filtros-proyectos" class="filtros-scroll" role="group" aria-label="Filtros de proyectos"></div>
+      <div id="lista-proyectos" class="grilla-tarjetas"></div>
+      <p id="mensaje-sin-resultados" class="estado-vacio" hidden>No encontramos proyectos con esa búsqueda. Probá con otra palabra.</p>
+    </section>
+
+    <!-- ---------- DETALLE DE PROYECTO ---------- -->
+    <section id="vista-detalle" class="vista" hidden>
+      <button class="boton-volver" data-volver="vista-proyectos" type="button">← Volver</button>
+      <div id="detalle-contenido"></div>
+    </section>
+
+    <!-- ---------- FAVORITOS ---------- -->
+    <section id="vista-favoritos" class="vista" hidden>
+      <h2 class="titulo-seccion">Tus favoritos</h2>
+      <div id="lista-favoritos" class="grilla-tarjetas"></div>
+      <div id="favoritos-vacio" class="estado-vacio" hidden>
+        <p>Aún no agregaste proyectos favoritos.</p>
+        <button class="boton-primario" data-accion="ir-proyectos" type="button">Explorar proyectos</button>
+      </div>
+    </section>
+
+    <!-- ---------- PRODUCCIÓN ---------- -->
+    <section id="vista-produccion" class="vista" hidden>
+      <div id="filtros-produccion" class="filtros-scroll" role="group" aria-label="Filtros de producción"></div>
+      <div id="lista-produccion" class="lista-produccion"></div>
+      <div id="produccion-vacio" class="estado-vacio" hidden>
+        <p>Todavía no comenzaste ningún proyecto.<br>Elegí uno para empezar.</p>
+        <button class="boton-primario" data-accion="ir-proyectos" type="button">Explorar proyectos</button>
+      </div>
+    </section>
+
+    <!-- ---------- VENTAS (contenedor con sub-tabs) ---------- -->
+    <section id="vista-ventas" class="vista" hidden>
+      <div class="subtabs" role="tablist" aria-label="Secciones de ventas">
+        <button class="subtab activa" data-subtab="calculadora" type="button" role="tab">Calculadora</button>
+        <button class="subtab" data-subtab="historial" type="button" role="tab">Historial</button>
+        <button class="subtab" data-subtab="estrategias" type="button" role="tab">Estrategias</button>
+        <button class="subtab" data-subtab="ventas-registradas" type="button" role="tab">Mis ventas</button>
+      </div>
+
+      <div id="subvista-calculadora" class="subvista">
+        <h2 class="titulo-seccion">Calculadora de costos</h2>
+        <form id="form-calculadora" class="tarjeta formulario-calculadora">
+          <label for="calc-proyecto">Proyecto (opcional)</label>
+          <input type="text" id="calc-proyecto" placeholder="Ej: Manta de cuadros granny" maxlength="60">
+
+          <label for="calc-hilo">Costo del hilo ($)</label>
+          <input type="number" id="calc-hilo" min="0" step="1" inputmode="decimal" placeholder="0">
+
+          <label for="calc-otros">Otros materiales ($)</label>
+          <input type="number" id="calc-otros" min="0" step="1" inputmode="decimal" placeholder="0">
+
+          <label for="calc-horas">Horas trabajadas</label>
+          <input type="number" id="calc-horas" min="0" step="0.5" inputmode="decimal" placeholder="0">
+
+          <label for="calc-valor-hora">Valor por hora ($)</label>
+          <input type="number" id="calc-valor-hora" min="0" step="1" inputmode="decimal" placeholder="1500">
+
+          <label for="calc-adicionales">Gastos adicionales ($)</label>
+          <input type="number" id="calc-adicionales" min="0" step="1" inputmode="decimal" placeholder="0">
+
+          <p class="mensaje-error" id="error-calculadora" hidden>Completá al menos un valor para poder calcular.</p>
+          <button class="boton-primario boton-grande" type="submit">Calcular</button>
+        </form>
+
+        <div id="resultado-calculadora" class="tarjeta resultado-calculadora" hidden></div>
+      </div>
+
+      <div id="subvista-historial" class="subvista" hidden>
+        <h2 class="titulo-seccion">Historial de cálculos</h2>
+        <div id="lista-historial" class="lista-historial"></div>
+        <p id="historial-vacio" class="estado-vacio" hidden>No hay cálculos guardados.</p>
+      </div>
+
+      <div id="subvista-estrategias" class="subvista" hidden>
+        <h2 class="titulo-seccion">Estrategias para vender</h2>
+        <div id="lista-estrategias" class="grilla-estrategias"></div>
+      </div>
+
+      <div id="subvista-ventas-registradas" class="subvista" hidden>
+        <h2 class="titulo-seccion">Ventas registradas</h2>
+        <button id="btn-nueva-venta" class="boton-secundario" type="button">＋ Registrar venta</button>
+        <div id="lista-ventas" class="lista-historial"></div>
+        <p id="ventas-vacio" class="estado-vacio" hidden>Todavía no registraste ventas.</p>
+      </div>
+    </section>
+
+    <!-- ---------- MI PROGRESO ---------- -->
+    <section id="vista-progreso" class="vista" hidden>
+      <h2 class="titulo-seccion">Mi progreso</h2>
+      <div class="tarjeta progreso-resumen">
+        <p id="progreso-porcentaje-texto" class="progreso-porcentaje">Has completado el 0 % del curso.</p>
+        <div class="barra-progreso"><div id="barra-progreso-relleno" class="barra-progreso-relleno"></div></div>
+      </div>
+
+      <div class="progreso-metricas" id="progreso-metricas"></div>
+
+      <div class="tarjeta progreso-destacados" id="progreso-destacados"></div>
+
+      <h3 class="titulo-seccion">Insignias</h3>
+      <div class="grilla-insignias" id="grilla-insignias"></div>
+
+      <button id="btn-ir-configuracion" class="boton-secundario boton-config" type="button">⚙️ Configuración</button>
+    </section>
+
+    <!-- ---------- CONFIGURACIÓN ---------- -->
+    <section id="vista-configuracion" class="vista" hidden>
+      <button class="boton-volver" data-volver="vista-progreso" type="button">← Volver</button>
+      <h2 class="titulo-seccion">Configuración</h2>
+
+      <div class="tarjeta">
+        <label for="config-nombre">Tu nombre</label>
+        <input type="text" id="config-nombre" maxlength="30">
+        <button id="btn-guardar-nombre" class="boton-secundario" type="button">Guardar nombre</button>
+      </div>
+
+      <div class="tarjeta lista-config-acciones">
+        <button class="fila-config" data-accion-config="restablecer-progreso" type="button">Restablecer progreso</button>
+        <button class="fila-config" data-accion-config="eliminar-favoritos" type="button">Eliminar favoritos</button>
+        <button class="fila-config" data-accion-config="eliminar-calculos" type="button">Eliminar cálculos</button>
+        <button class="fila-config" data-accion-config="eliminar-ventas" type="button">Eliminar ventas</button>
+        <button class="fila-config" data-accion-config="eliminar-demo" type="button">Eliminar datos de demostración</button>
+        <button class="fila-config fila-config-peligro" data-accion-config="eliminar-todo" type="button">Eliminar todos los datos</button>
+      </div>
+
+      <p class="version-app">Crochet para Vender · v1.0</p>
+    </section>
+
+  </main>
+
+  <nav class="navegacion-inferior" id="navegacion-inferior" aria-label="Navegación principal">
+    <button class="nav-boton activo" data-vista="vista-inicio" type="button">
+      <span class="nav-icono">🏠</span><span class="nav-texto">Inicio</span>
+    </button>
+    <button class="nav-boton" data-vista="vista-proyectos" type="button">
+      <span class="nav-icono">🧶</span><span class="nav-texto">Proyectos</span>
+    </button>
+    <button class="nav-boton" data-vista="vista-produccion" type="button">
+      <span class="nav-icono">🗂️</span><span class="nav-texto">Producción</span>
+    </button>
+    <button class="nav-boton" data-vista="vista-ventas" type="button">
+      <span class="nav-icono">🧮</span><span class="nav-texto">Ventas</span>
+    </button>
+    <button class="nav-boton" data-vista="vista-progreso" type="button">
+      <span class="nav-icono">📈</span><span class="nav-texto">Mi progreso</span>
+    </button>
+  </nav>
+</div>
+
+<!-- ==================== TOAST DE CONFIRMACIÓN ==================== -->
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<!-- ==================== MODAL DE CONFIRMACIÓN ==================== -->
+<div id="modal-confirmacion" class="modal-fondo" hidden>
+  <div class="modal-caja" role="alertdialog" aria-modal="true" aria-labelledby="modal-titulo">
+    <p id="modal-titulo" class="modal-titulo">¿Estás segura?</p>
+    <p id="modal-texto" class="modal-texto">Esta acción no podrá deshacerse.</p>
+    <div class="modal-botones">
+      <button id="modal-cancelar" class="boton-secundario" type="button">Cancelar</button>
+      <button id="modal-confirmar" class="boton-primario boton-peligro" type="button">Sí, continuar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL REGISTRAR VENTA ==================== -->
+<div id="modal-venta" class="modal-fondo" hidden>
+  <div class="modal-caja" role="dialog" aria-modal="true" aria-labelledby="modal-venta-titulo">
+    <p id="modal-venta-titulo" class="modal-titulo">Registrar venta</p>
+    <form id="form-venta">
+      <label for="venta-nombre">Nombre del proyecto</label>
+      <input type="text" id="venta-nombre" required maxlength="60" placeholder="Ej: Manta de cuadros granny">
+      <label for="venta-precio">Precio de venta ($)</label>
+      <input type="number" id="venta-precio" required min="0" step="1" placeholder="0">
+      <p class="mensaje-error" id="error-venta" hidden>Completá el nombre y el precio para continuar.</p>
+      <div class="modal-botones">
+        <button type="button" id="btn-cancelar-venta" class="boton-secundario">Cancelar</button>
+        <button type="submit" class="boton-primario">Guardar venta</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="./data/projects.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
